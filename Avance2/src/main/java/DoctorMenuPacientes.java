@@ -8,6 +8,28 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.table.DefaultTableModel;
 
+import com.lowagie.text.Document;
+import com.lowagie.text.Element;
+import com.lowagie.text.Font;
+import com.lowagie.text.FontFactory;
+import com.lowagie.text.Image;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.Phrase;
+import com.lowagie.text.Rectangle;
+import com.lowagie.text.pdf.PdfPCell;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfWriter;
+import com.lowagie.text.pdf.draw.LineSeparator;
+import java.awt.Color;
+import java.awt.Desktop;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import javax.swing.JFileChooser;
+
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -129,6 +151,7 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         txtHorario = new javax.swing.JTextField();
         btnGuardarConsulta = new javax.swing.JButton();
         btnGenerarReceta = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
         jMenu1 = new javax.swing.JMenu();
@@ -171,85 +194,102 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel1.setText("Diagnóstico:");
 
         txtDiagnostico.setColumns(20);
+        txtDiagnostico.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         txtDiagnostico.setRows(5);
         jScrollPane2.setViewportView(txtDiagnostico);
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel2.setText("Medicamento:");
 
         cmbMedicamentos.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel3.setText("Días de tratamiento:");
 
         txtDias.addActionListener(this::txtDiasActionPerformed);
 
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel4.setText("Horario de suministro:");
 
+        btnGuardarConsulta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnGuardarConsulta.setText("Guardar Consulta");
         btnGuardarConsulta.addActionListener(this::btnGuardarConsultaActionPerformed);
 
+        btnGenerarReceta.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnGenerarReceta.setText("Generar Receta");
+        btnGenerarReceta.addActionListener(this::btnGenerarRecetaActionPerformed);
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel5.setText("DATOS DEL PACIENTE");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
+                .addContainerGap(393, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jScrollPane2)
-                            .addComponent(jLabel1)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 650, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(445, 445, 445))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnGenerarReceta)
-                            .addComponent(btnGuardarConsulta))
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 650, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cmbMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jLabel4)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnGuardarConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(73, 73, 73)
+                                        .addComponent(btnGenerarReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(239, 239, 239))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(370, 370, 370))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(440, 440, 440))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addComponent(jLabel5)
+                .addGap(62, 62, 62)
                 .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(31, 31, 31)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jLabel2)
                     .addComponent(cmbMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnGuardarConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnGenerarReceta)
-                .addContainerGap(76, Short.MAX_VALUE))
+                .addGap(49, 49, 49)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnGenerarReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuardarConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(204, 204, 204));
@@ -299,14 +339,14 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(229, 229, 229))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(86, 86, 86))
         );
 
         pack();
@@ -466,6 +506,237 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_btnGuardarConsultaActionPerformed
 
+    private void btnGenerarRecetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarRecetaActionPerformed
+        // TODO add your handling code here:
+        if (jComboBox1.getSelectedIndex() <= 0 || tablaPaciente.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un paciente antes de generar la receta.");
+            return;
+        }
+        if (txtDiagnostico.getText().trim().isEmpty() || cmbMedicamentos.getSelectedIndex() <= 0) {
+            JOptionPane.showMessageDialog(this, "Complete el diagnóstico y seleccione un medicamento.");
+            return;
+        }
+
+        // 2. Datos del paciente desde la JTable
+        int idPaciente = Integer.parseInt(jComboBox1.getSelectedItem().toString().split(" - ")[0]);
+        String nombrePaciente = tablaPaciente.getValueAt(0, 0).toString();
+        String direccionPaciente = tablaPaciente.getValueAt(0, 1).toString();
+        String telefonoPaciente = tablaPaciente.getValueAt(0, 2).toString();
+        String sexoPaciente = tablaPaciente.getValueAt(0, 4).toString();
+        String edadPaciente = tablaPaciente.getValueAt(0, 6).toString();
+
+        // 3. Datos del tratamiento
+        String medicamentoTexto = cmbMedicamentos.getSelectedItem().toString();
+        String medicamento = medicamentoTexto.contains(" - ")
+                ? medicamentoTexto.split(" - ", 2)[1]
+                : medicamentoTexto;
+        String diagnostico = txtDiagnostico.getText().trim();
+        String dias = txtDias.getText().trim();
+        String horario = txtHorario.getText().trim();
+
+        // Fecha con formato largo en español (Ej: 28 DE NOVIEMBRE DE 2026)
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd 'DE' MMMM 'DE' yyyy", new Locale("es", "MX"));
+        String fechaActual = LocalDate.now().format(fmt).toUpperCase();
+
+        // 4. Obtener datos del doctor desde la BD (según la cita del paciente)
+        String nombreDoctor = "DR. MÉDICO TRATANTE";
+        String especialidadDoctor = "MEDICINA GENERAL";
+
+        try {
+            Conexion con = new Conexion();
+            Connection cn = con.conectar();
+            // Ajusta el nombre de la tabla/columnas de tu doctor si es necesario
+            String sqlDoc = "SELECT d.nombre, d.especialidad " +
+                            "FROM cita c INNER JOIN doctor d ON c.id_doctor = d.id " +
+                            "WHERE c.id_paciente = ? ORDER BY c.id DESC LIMIT 1";
+            PreparedStatement pst = cn.prepareStatement(sqlDoc);
+            pst.setInt(1, idPaciente);
+            ResultSet rs = pst.executeQuery();
+            if (rs.next()) {
+                nombreDoctor = "DR(A). " + Formulario.getNombreUsuarioLogueado();
+                if (rs.getString("especialidad") != null) {
+                    especialidadDoctor = rs.getString("especialidad").toUpperCase();
+                }
+            }
+            rs.close();
+            pst.close();
+            cn.close();
+        } catch (SQLException ex) {
+            // Si la tabla/columna tiene otro nombre, usa los valores por defecto sin detener el PDF
+            System.out.println("Aviso al consultar datos del doctor: " + ex.getMessage());
+        }
+
+        // 5. Selector de archivo
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setDialogTitle("Guardar Receta Médica");
+        fileChooser.setSelectedFile(new File("Receta_" + nombrePaciente.replaceAll("\\s+", "_") + ".pdf"));
+
+        if (fileChooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File archivoDestino = fileChooser.getSelectedFile();
+        if (!archivoDestino.getName().toLowerCase().endsWith(".pdf")) {
+            archivoDestino = new File(archivoDestino.getAbsolutePath() + ".pdf");
+        }
+
+        // 6. Construcción del PDF estilo receta médica institucional
+        Document documento = new Document();
+        try {
+            PdfWriter.getInstance(documento, new FileOutputStream(archivoDestino));
+            documento.open();
+
+            Color azulMarino = new Color(5, 15, 110);
+
+            // Fuentes
+            Font fontBanner = FontFactory.getFont(FontFactory.TIMES_ROMAN, 20, Font.BOLD, Color.WHITE);
+            Font fontDoctor = FontFactory.getFont(FontFactory.TIMES_ITALIC, 16, Font.BOLD, azulMarino);
+            Font fontInstitucion = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, azulMarino);
+            Font fontCedula = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, Color.DARK_GRAY);
+            Font fontRx = FontFactory.getFont(FontFactory.TIMES_BOLD, 14, azulMarino);
+            Font fontCuerpo = FontFactory.getFont(FontFactory.HELVETICA, 10, Color.BLACK);
+            Font fontCuerpoBold = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, Color.BLACK);
+            Font fontPie = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8, azulMarino);
+
+            // --- BANNER SUPERIOR AZUL MARINO CON LOGO ---
+            PdfPTable tablaBanner = new PdfPTable(new float[]{1.2f, 4.8f});
+            tablaBanner.setWidthPercentage(100);
+
+            // Celda del Logo (nucleoDiagnostico.png)
+            PdfPCell celdaLogo = new PdfPCell();
+            celdaLogo.setBackgroundColor(azulMarino);
+            celdaLogo.setBorder(Rectangle.NO_BORDER);
+            celdaLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            celdaLogo.setHorizontalAlignment(Element.ALIGN_CENTER);
+            celdaLogo.setPadding(8);
+
+            URL urlLogo = getClass().getResource("/imagenes/nucleoDiagnostico.png");
+            if (urlLogo != null) {
+                Image logo = Image.getInstance(urlLogo);
+                logo.scaleToFit(55, 55);
+                celdaLogo.addElement(logo);
+            }
+            tablaBanner.addCell(celdaLogo);
+
+            // Celda del Título del Consultorio
+            PdfPCell celdaTitulo = new PdfPCell();
+            celdaTitulo.setBackgroundColor(azulMarino);
+            celdaTitulo.setBorder(Rectangle.NO_BORDER);
+            celdaTitulo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            celdaTitulo.setPaddingTop(14);
+            celdaTitulo.setPaddingBottom(14);
+            celdaTitulo.setPaddingRight(15);
+
+            Paragraph pTitulo = new Paragraph("NÚCLEO DE DIAGNÓSTICO MÉDICO", fontBanner);
+            pTitulo.setAlignment(Element.ALIGN_CENTER);
+            celdaTitulo.addElement(pTitulo);
+
+            // Línea blanca fina debajo del título dentro del banner
+            LineSeparator lineaBlanca = new LineSeparator(1f, 95f, Color.WHITE, Element.ALIGN_CENTER, -5);
+            celdaTitulo.addElement(lineaBlanca);
+
+            tablaBanner.addCell(celdaTitulo);
+            documento.add(tablaBanner);
+
+            // --- DATOS DEL DOCTOR ---
+            Paragraph pDoc = new Paragraph(nombreDoctor, fontDoctor);
+            pDoc.setAlignment(Element.ALIGN_CENTER);
+            pDoc.setSpacingBefore(10);
+            documento.add(pDoc);
+
+            Paragraph pInst = new Paragraph("CLÍNICA Y CONSULTORÍA MÉDICA INTEGRAL\n" + especialidadDoctor, fontInstitucion);
+            pInst.setAlignment(Element.ALIGN_CENTER);
+            pInst.setSpacingBefore(3);
+            pInst.setSpacingAfter(8);
+            documento.add(pInst);
+
+            // Fila de Cédula / Especialidad / Folio
+            PdfPTable tablaSubHeader = new PdfPTable(3);
+            tablaSubHeader.setWidthPercentage(100);
+            tablaSubHeader.setSpacingAfter(4);
+
+            PdfPCell c2 = new PdfPCell(new Phrase("ATENCIÓN MÉDICA ESPECIALIZADA", fontCedula));
+            c2.setBorder(Rectangle.NO_BORDER);
+            c2.setHorizontalAlignment(Element.ALIGN_CENTER);
+
+            PdfPCell c3 = new PdfPCell(new Phrase("FOLIO: 00" + idPaciente, fontCedula));
+            c3.setBorder(Rectangle.NO_BORDER);
+            c3.setHorizontalAlignment(Element.ALIGN_RIGHT);
+
+            tablaSubHeader.addCell(c2);
+            tablaSubHeader.addCell(c3);
+            documento.add(tablaSubHeader);
+
+            // Doble línea divisoria azul marino
+            LineSeparator lineaAzul1 = new LineSeparator(1.5f, 100f, azulMarino, Element.ALIGN_CENTER, 0);
+            documento.add(lineaAzul1);
+
+            // --- SÍMBOLO Rx Y DATOS DEL PACIENTE ---
+            Paragraph pRx = new Paragraph("Rx", fontRx);
+            pRx.setSpacingBefore(6);
+            pRx.setSpacingAfter(8);
+            documento.add(pRx);
+
+            Paragraph pDatosPaciente = new Paragraph();
+            pDatosPaciente.setLeading(16f);
+            pDatosPaciente.setIndentationLeft(15);
+            pDatosPaciente.add(new Phrase("FECHA: " + fechaActual + "\n", fontCuerpo));
+            pDatosPaciente.add(new Phrase("PACIENTE: " + nombrePaciente.toUpperCase() + "\n", fontCuerpoBold));
+            pDatosPaciente.add(new Phrase("EDAD: " + edadPaciente + " AÑOS    |    SEXO: " + sexoPaciente.toUpperCase() + "\n", fontCuerpo));
+            pDatosPaciente.setSpacingAfter(18);
+            documento.add(pDatosPaciente);
+
+            // --- PRESCRIPCIÓN Y DIAGNÓSTICO (LISTA NUMERADA ESTILO RECETA) ---
+            Paragraph pTratamiento = new Paragraph();
+            pTratamiento.setLeading(16f);
+            pTratamiento.setIndentationLeft(15);
+            pTratamiento.setSpacingAfter(25);
+
+            // Punto 1: Medicamento, horario y días
+            pTratamiento.add(new Phrase("1) " + medicamento.toUpperCase() + "\n", fontCuerpoBold));
+            String indicaciones = "    TOMAR / APLICAR: " + (horario.isEmpty() ? "SEGÚN INDICACIÓN MÉDICA" : horario.toUpperCase())
+                    + "\n    DURACIÓN: " + (dias.isEmpty() ? "HASTA NUEVA VALORACIÓN" : dias.toUpperCase() + " DÍAS") + "\n\n";
+            pTratamiento.add(new Phrase(indicaciones, fontCuerpo));
+
+            // Punto 2: Diagnóstico / Observaciones clínicas
+            pTratamiento.add(new Phrase("2) DIAGNÓSTICO E INDICACIONES CLÍNICAS:\n", fontCuerpoBold));
+            pTratamiento.add(new Phrase("    " + diagnostico.toUpperCase() + "\n", fontCuerpo));
+
+            documento.add(pTratamiento);
+
+            // --- ESPACIO PARA FIRMA DEL MÉDICO ---
+            Paragraph pFirma = new Paragraph("\n\n\n_________________________________________\n" + Formulario.getNombreUsuarioLogueado());
+            pFirma.setAlignment(Element.ALIGN_CENTER);
+            pFirma.setSpacingBefore(40);
+            pFirma.setSpacingAfter(35);
+            documento.add(pFirma);
+
+            // --- PIE DE PÁGINA ---
+            Paragraph pEtiquetaPaciente = new Paragraph("PACIENTE", fontPie);
+            pEtiquetaPaciente.setAlignment(Element.ALIGN_RIGHT);
+            pEtiquetaPaciente.setSpacingAfter(3);
+            documento.add(pEtiquetaPaciente);
+
+            LineSeparator lineaPie = new LineSeparator(1.5f, 100f, azulMarino, Element.ALIGN_CENTER, 0);
+            documento.add(lineaPie);
+
+            Paragraph pDireccionPie = new Paragraph("DIRECCIÓN DEL PACIENTE: " + direccionPaciente.toUpperCase() + "   |   TEL: " + telefonoPaciente, fontPie);
+            pDireccionPie.setAlignment(Element.ALIGN_CENTER);
+            pDireccionPie.setSpacingBefore(6);
+            documento.add(pDireccionPie);
+
+            documento.close();
+
+            JOptionPane.showMessageDialog(this, "Receta generada exitosamente.");
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(archivoDestino);
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al generar el PDF: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnGenerarRecetaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -500,6 +771,7 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
