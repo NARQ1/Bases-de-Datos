@@ -66,7 +66,7 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
 
     try {
         Conexion con = new Conexion();
-        Connection cn = con.conectar(); // Ajusta al nombre de tu método en Conexion.java
+        Connection cn = con.conectar(); 
         PreparedStatement pst = cn.prepareStatement(sql);
         ResultSet rs = pst.executeQuery();
 
@@ -83,18 +83,16 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     }
 }
     private void ajustarAnchoColumnas() {
-    // Apagamos el ajuste automático para que respete nuestros tamaños
     tablaPaciente.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
 
-    // Ancho en píxeles para cada una de las 7 columnas (del índice 0 al 6)
     int[] anchos = {
-        180, // 0: Nombre
-        220, // 1: Dirección
-        110, // 2: Teléfono
-        100, // 3: Fecha Nac.
-        55,  // 4: Sexo
-        75,  // 5: Estatura
-        55   // 6: Edad
+        180, 
+        220,
+        110, 
+        100,
+        55,  
+        75,  
+        55   
     };
 
     for (int i = 0; i < tablaPaciente.getColumnCount(); i++) {
@@ -517,7 +515,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             return;
         }
 
-        // 2. Datos del paciente desde la JTable
         int idPaciente = Integer.parseInt(jComboBox1.getSelectedItem().toString().split(" - ")[0]);
         String nombrePaciente = tablaPaciente.getValueAt(0, 0).toString();
         String direccionPaciente = tablaPaciente.getValueAt(0, 1).toString();
@@ -525,7 +522,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         String sexoPaciente = tablaPaciente.getValueAt(0, 4).toString();
         String edadPaciente = tablaPaciente.getValueAt(0, 6).toString();
 
-        // 3. Datos del tratamiento
         String medicamentoTexto = cmbMedicamentos.getSelectedItem().toString();
         String medicamento = medicamentoTexto.contains(" - ")
                 ? medicamentoTexto.split(" - ", 2)[1]
@@ -534,18 +530,15 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         String dias = txtDias.getText().trim();
         String horario = txtHorario.getText().trim();
 
-        // Fecha con formato largo en español (Ej: 28 DE NOVIEMBRE DE 2026)
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd 'DE' MMMM 'DE' yyyy", new Locale("es", "MX"));
         String fechaActual = LocalDate.now().format(fmt).toUpperCase();
 
-        // 4. Obtener datos del doctor desde la BD (según la cita del paciente)
         String nombreDoctor = "DR. MÉDICO TRATANTE";
         String especialidadDoctor = "MEDICINA GENERAL";
 
         try {
             Conexion con = new Conexion();
             Connection cn = con.conectar();
-            // Ajusta el nombre de la tabla/columnas de tu doctor si es necesario
             String sqlDoc = "SELECT d.nombre, d.especialidad " +
                             "FROM cita c INNER JOIN doctor d ON c.id_doctor = d.id " +
                             "WHERE c.id_paciente = ? ORDER BY c.id DESC LIMIT 1";
@@ -562,11 +555,9 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             pst.close();
             cn.close();
         } catch (SQLException ex) {
-            // Si la tabla/columna tiene otro nombre, usa los valores por defecto sin detener el PDF
             System.out.println("Aviso al consultar datos del doctor: " + ex.getMessage());
         }
 
-        // 5. Selector de archivo
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Guardar Receta Médica");
         fileChooser.setSelectedFile(new File("Receta_" + nombrePaciente.replaceAll("\\s+", "_") + ".pdf"));
@@ -580,7 +571,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             archivoDestino = new File(archivoDestino.getAbsolutePath() + ".pdf");
         }
 
-        // 6. Construcción del PDF estilo receta médica institucional
         Document documento = new Document();
         try {
             PdfWriter.getInstance(documento, new FileOutputStream(archivoDestino));
@@ -588,7 +578,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
 
             Color azulMarino = new Color(5, 15, 110);
 
-            // Fuentes
             Font fontBanner = FontFactory.getFont(FontFactory.TIMES_ROMAN, 20, Font.BOLD, Color.WHITE);
             Font fontDoctor = FontFactory.getFont(FontFactory.TIMES_ITALIC, 16, Font.BOLD, azulMarino);
             Font fontInstitucion = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, azulMarino);
@@ -598,11 +587,9 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             Font fontCuerpoBold = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 10, Color.BLACK);
             Font fontPie = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8, azulMarino);
 
-            // --- BANNER SUPERIOR AZUL MARINO CON LOGO ---
             PdfPTable tablaBanner = new PdfPTable(new float[]{1.2f, 4.8f});
             tablaBanner.setWidthPercentage(100);
 
-            // Celda del Logo (nucleoDiagnostico.png)
             PdfPCell celdaLogo = new PdfPCell();
             celdaLogo.setBackgroundColor(azulMarino);
             celdaLogo.setBorder(Rectangle.NO_BORDER);
@@ -618,7 +605,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             }
             tablaBanner.addCell(celdaLogo);
 
-            // Celda del Título del Consultorio
             PdfPCell celdaTitulo = new PdfPCell();
             celdaTitulo.setBackgroundColor(azulMarino);
             celdaTitulo.setBorder(Rectangle.NO_BORDER);
@@ -631,14 +617,12 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             pTitulo.setAlignment(Element.ALIGN_CENTER);
             celdaTitulo.addElement(pTitulo);
 
-            // Línea blanca fina debajo del título dentro del banner
             LineSeparator lineaBlanca = new LineSeparator(1f, 95f, Color.WHITE, Element.ALIGN_CENTER, -5);
             celdaTitulo.addElement(lineaBlanca);
 
             tablaBanner.addCell(celdaTitulo);
             documento.add(tablaBanner);
 
-            // --- DATOS DEL DOCTOR ---
             Paragraph pDoc = new Paragraph(nombreDoctor, fontDoctor);
             pDoc.setAlignment(Element.ALIGN_CENTER);
             pDoc.setSpacingBefore(10);
@@ -650,7 +634,6 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             pInst.setSpacingAfter(8);
             documento.add(pInst);
 
-            // Fila de Cédula / Especialidad / Folio
             PdfPTable tablaSubHeader = new PdfPTable(3);
             tablaSubHeader.setWidthPercentage(100);
             tablaSubHeader.setSpacingAfter(4);
@@ -667,11 +650,9 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             tablaSubHeader.addCell(c3);
             documento.add(tablaSubHeader);
 
-            // Doble línea divisoria azul marino
             LineSeparator lineaAzul1 = new LineSeparator(1.5f, 100f, azulMarino, Element.ALIGN_CENTER, 0);
             documento.add(lineaAzul1);
 
-            // --- SÍMBOLO Rx Y DATOS DEL PACIENTE ---
             Paragraph pRx = new Paragraph("Rx", fontRx);
             pRx.setSpacingBefore(6);
             pRx.setSpacingAfter(8);
@@ -686,32 +667,27 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
             pDatosPaciente.setSpacingAfter(18);
             documento.add(pDatosPaciente);
 
-            // --- PRESCRIPCIÓN Y DIAGNÓSTICO (LISTA NUMERADA ESTILO RECETA) ---
             Paragraph pTratamiento = new Paragraph();
             pTratamiento.setLeading(16f);
             pTratamiento.setIndentationLeft(15);
             pTratamiento.setSpacingAfter(25);
 
-            // Punto 1: Medicamento, horario y días
             pTratamiento.add(new Phrase("1) " + medicamento.toUpperCase() + "\n", fontCuerpoBold));
             String indicaciones = "    TOMAR / APLICAR: " + (horario.isEmpty() ? "SEGÚN INDICACIÓN MÉDICA" : horario.toUpperCase())
                     + "\n    DURACIÓN: " + (dias.isEmpty() ? "HASTA NUEVA VALORACIÓN" : dias.toUpperCase() + " DÍAS") + "\n\n";
             pTratamiento.add(new Phrase(indicaciones, fontCuerpo));
 
-            // Punto 2: Diagnóstico / Observaciones clínicas
             pTratamiento.add(new Phrase("2) DIAGNÓSTICO E INDICACIONES CLÍNICAS:\n", fontCuerpoBold));
             pTratamiento.add(new Phrase("    " + diagnostico.toUpperCase() + "\n", fontCuerpo));
 
             documento.add(pTratamiento);
 
-            // --- ESPACIO PARA FIRMA DEL MÉDICO ---
             Paragraph pFirma = new Paragraph("\n\n\n_________________________________________\n" + Formulario.getNombreUsuarioLogueado());
             pFirma.setAlignment(Element.ALIGN_CENTER);
             pFirma.setSpacingBefore(40);
             pFirma.setSpacingAfter(35);
             documento.add(pFirma);
 
-            // --- PIE DE PÁGINA ---
             Paragraph pEtiquetaPaciente = new Paragraph("PACIENTE", fontPie);
             pEtiquetaPaciente.setAlignment(Element.ALIGN_RIGHT);
             pEtiquetaPaciente.setSpacingAfter(3);
