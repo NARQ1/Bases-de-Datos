@@ -2,6 +2,12 @@
 import static java.awt.Frame.MAXIMIZED_BOTH;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
+
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -23,8 +29,82 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         initComponents();
         this.setExtendedState(MAXIMIZED_BOTH);
         setIconImage(new ImageIcon(getClass().getResource("/imagenes/nucleoDiagnostico.png")).getImage());
+        cargarPacientesCombo();
+        cargarMedicamentosCombo();
+        
+        txtDiagnostico.setLineWrap(true);
+        txtDiagnostico.setWrapStyleWord(true);
     }
 
+    private void cargarPacientesCombo() {
+    jComboBox1.removeAllItems();
+    jComboBox1.addItem("Seleccione un paciente...");
+
+    String sql = "SELECT id, nombre FROM paciente ORDER BY id ASC";
+
+    try {
+        Conexion con = new Conexion();
+        Connection cn = con.conectar(); // Ajusta al nombre de tu método en Conexion.java
+        PreparedStatement pst = cn.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        while (rs.next()) {
+            String item = rs.getInt("id") + " - " + rs.getString("nombre");
+            jComboBox1.addItem(item);
+        }
+
+        rs.close();
+        pst.close();
+        cn.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error al cargar pacientes: " + e.getMessage());
+    }
+}
+    private void ajustarAnchoColumnas() {
+    // Apagamos el ajuste automático para que respete nuestros tamaños
+    tablaPaciente.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+
+    // Ancho en píxeles para cada una de las 7 columnas (del índice 0 al 6)
+    int[] anchos = {
+        180, // 0: Nombre
+        220, // 1: Dirección
+        110, // 2: Teléfono
+        100, // 3: Fecha Nac.
+        55,  // 4: Sexo
+        75,  // 5: Estatura
+        55   // 6: Edad
+    };
+
+    for (int i = 0; i < tablaPaciente.getColumnCount(); i++) {
+        tablaPaciente.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+    }
+}
+    private void cargarMedicamentosCombo() {
+    cmbMedicamentos.removeAllItems();
+    cmbMedicamentos.addItem("Seleccione un medicamento...");
+
+    String sql = "SELECT id, nombre, presentacion FROM medicamento ORDER BY id ASC";
+
+    try {
+        Conexion con = new Conexion();
+        Connection cn = con.conectar();
+        PreparedStatement pst = cn.prepareStatement(sql);
+        ResultSet rs = pst.executeQuery();
+
+        while (rs.next()) {
+            String item = rs.getInt("id") + " - " 
+                        + rs.getString("nombre") + " (" 
+                        + rs.getString("presentacion") + ")";
+            cmbMedicamentos.addItem(item);
+        }
+
+        rs.close();
+        pst.close();
+        cn.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error al cargar medicamentos: " + e.getMessage());
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,6 +115,20 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaPaciente = new javax.swing.JTable();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtDiagnostico = new javax.swing.JTextArea();
+        jLabel2 = new javax.swing.JLabel();
+        cmbMedicamentos = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        txtDias = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtHorario = new javax.swing.JTextField();
+        btnGuardarConsulta = new javax.swing.JButton();
+        btnGenerarReceta = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
         jMenu1 = new javax.swing.JMenu();
@@ -46,20 +140,120 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Menú - Ver Pacientes");
 
+        tablaPaciente.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tablaPaciente.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(tablaPaciente);
+        if (tablaPaciente.getColumnModel().getColumnCount() > 0) {
+            tablaPaciente.getColumnModel().getColumn(0).setResizable(false);
+            tablaPaciente.getColumnModel().getColumn(1).setResizable(false);
+            tablaPaciente.getColumnModel().getColumn(2).setResizable(false);
+            tablaPaciente.getColumnModel().getColumn(3).setResizable(false);
+        }
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+
+        jLabel1.setText("Diagnóstico:");
+
+        txtDiagnostico.setColumns(20);
+        txtDiagnostico.setRows(5);
+        jScrollPane2.setViewportView(txtDiagnostico);
+
+        jLabel2.setText("Medicamento:");
+
+        cmbMedicamentos.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel3.setText("Días de tratamiento:");
+
+        txtDias.addActionListener(this::txtDiasActionPerformed);
+
+        jLabel4.setText("Horario de suministro:");
+
+        btnGuardarConsulta.setText("Guardar Consulta");
+        btnGuardarConsulta.addActionListener(this::btnGuardarConsultaActionPerformed);
+
+        btnGenerarReceta.setText("Generar Receta");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1258, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane2)
+                            .addComponent(jLabel1)
+                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 650, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(445, 445, 445))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnGenerarReceta)
+                            .addComponent(btnGuardarConsulta))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 508, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2)
+                    .addComponent(cmbMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 175, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnGuardarConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnGenerarReceta)
+                .addContainerGap(76, Short.MAX_VALUE))
         );
 
         jMenuBar1.setBackground(new java.awt.Color(204, 204, 204));
         jMenuBar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jMenuBar1.setOpaque(true);
 
         jMenu3.setText("INICIO");
         jMenu3.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -148,6 +342,130 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jMenu2MouseClicked
 
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+        DefaultTableModel modelo = new DefaultTableModel();
+    modelo.addColumn("Nombre");
+    modelo.addColumn("Dirección");
+    modelo.addColumn("Teléfono");
+    modelo.addColumn("Fecha Nac.");
+    modelo.addColumn("Sexo");
+    modelo.addColumn("Estatura");
+    modelo.addColumn("Edad");
+
+    // Si está en "Seleccione un paciente...", dejamos la tabla vacía (solo encabezados)
+    if (jComboBox1.getSelectedIndex() <= 0 || jComboBox1.getSelectedItem() == null) {
+        tablaPaciente.setModel(modelo);
+        return;
+    }
+
+    // Extraemos el ID del paciente seleccionado
+    String seleccionado = jComboBox1.getSelectedItem().toString();
+    int idPaciente = Integer.parseInt(seleccionado.split(" - ")[0]);
+
+    String sql = "SELECT nombre, direccion, telefono, fecha_nac, sexo, estatura, edad "
+               + "FROM paciente WHERE id = ?";
+
+    try {
+        Conexion con = new Conexion();
+        Connection cn = con.conectar();
+        PreparedStatement pst = cn.prepareStatement(sql);
+        pst.setInt(1, idPaciente);
+        ResultSet rs = pst.executeQuery();
+
+        if (rs.next()) {
+            // Guardamos los 7 datos en un arreglo para crear la única fila
+            Object[] fila = new Object[7];
+            fila[0] = rs.getString("nombre");
+            fila[1] = rs.getString("direccion");
+            fila[2] = rs.getLong("telefono");
+            fila[3] = rs.getDate("fecha_nac");
+            fila[4] = rs.getString("sexo");
+            fila[5] = rs.getBigDecimal("estatura");
+            fila[6] = rs.getInt("edad");
+
+            modelo.addRow(fila);
+        }
+
+        // Asignamos el modelo con la fila a la JTable
+        tablaPaciente.setModel(modelo);
+        ajustarAnchoColumnas();
+
+        rs.close();
+        pst.close();
+        cn.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error al cargar datos en la tabla: " + e.getMessage());
+    }
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void txtDiasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDiasActionPerformed
+
+    private void btnGuardarConsultaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarConsultaActionPerformed
+        // TODO add your handling code here:
+        if (jComboBox1.getSelectedIndex() <= 0) {
+        JOptionPane.showMessageDialog(this, "Por favor, seleccione un paciente.");
+        return;
+    }
+    if (txtDiagnostico.getText().trim().isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Por favor, escriba el diagnóstico.");
+        return;
+    }
+    if (cmbMedicamentos.getSelectedIndex() <= 0) {
+        JOptionPane.showMessageDialog(this, "Por favor, seleccione un medicamento.");
+        return;
+    }
+
+    int idPaciente = Integer.parseInt(jComboBox1.getSelectedItem().toString().split(" - ")[0]);
+    int idMedicamento = Integer.parseInt(cmbMedicamentos.getSelectedItem().toString().split(" - ")[0]);
+
+    String diagnosticoBase = txtDiagnostico.getText().trim();
+    String dias = txtDias.getText().trim();
+    String horario = txtHorario.getText().trim();
+
+    String diagnosticoCompleto = diagnosticoBase 
+            + "\nTratamiento: " + dias + " días | Horario: " + horario;
+
+    try {
+        Conexion con = new Conexion();
+        Connection cn = con.conectar();
+
+        int idCita = 0;
+        PreparedStatement pstCita = cn.prepareStatement("SELECT id FROM cita WHERE id_paciente = ? ORDER BY id DESC LIMIT 1");
+        pstCita.setInt(1, idPaciente);
+        ResultSet rsCita = pstCita.executeQuery();
+        if (rsCita.next()) {
+            idCita = rsCita.getInt("id");
+        }
+        rsCita.close();
+        pstCita.close();
+
+        if (idCita == 0) {
+            JOptionPane.showMessageDialog(this, "Este paciente no tiene ninguna cita registrada.");
+            cn.close();
+            return;
+        }
+
+        String sql = "INSERT INTO consulta (id_cita, diagnostico, medicamento) VALUES (?, ?, ?)";
+        PreparedStatement pst = cn.prepareStatement(sql);
+        pst.setInt(1, idCita);
+        pst.setString(2, diagnosticoCompleto);
+        pst.setInt(3, idMedicamento);
+
+        int filas = pst.executeUpdate();
+        if (filas > 0) {
+            JOptionPane.showMessageDialog(this, "Consulta guardada correctamente en la base de datos.");
+        }
+
+        pst.close();
+        cn.close();
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Error al guardar consulta: " + e.getMessage());
+    }
+    }//GEN-LAST:event_btnGuardarConsultaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -174,6 +492,14 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnGenerarReceta;
+    private javax.swing.JButton btnGuardarConsulta;
+    private javax.swing.JComboBox<String> cmbMedicamentos;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
@@ -182,5 +508,11 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem7;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable tablaPaciente;
+    private javax.swing.JTextArea txtDiagnostico;
+    private javax.swing.JTextField txtDias;
+    private javax.swing.JTextField txtHorario;
     // End of variables declaration//GEN-END:variables
 }
