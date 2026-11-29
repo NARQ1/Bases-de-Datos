@@ -160,6 +160,7 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         jScrollPane3 = new javax.swing.JScrollPane();
         tablaReceta = new javax.swing.JTable();
         btnAgregarMed = new javax.swing.JButton();
+        btnQuitarMed = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
         jMenu1 = new javax.swing.JMenu();
@@ -250,6 +251,9 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         btnAgregarMed.setText("Agregar medicamento");
         btnAgregarMed.addActionListener(this::btnAgregarMedActionPerformed);
 
+        btnQuitarMed.setText("Quitar medicamento");
+        btnQuitarMed.addActionListener(this::btnQuitarMedActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -289,8 +293,11 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(7, 7, 7)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btnAgregarMed)
-                                    .addComponent(btnGenerarReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(btnGenerarReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(btnAgregarMed)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(btnQuitarMed)))))
                         .addGap(88, 88, 88))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -316,7 +323,8 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
                     .addComponent(txtDias, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4)
                     .addComponent(txtHorario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAgregarMed))
+                    .addComponent(btnAgregarMed)
+                    .addComponent(btnQuitarMed))
                 .addGap(49, 49, 49)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGenerarReceta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -768,6 +776,19 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
         txtHorario.setText("");
     }//GEN-LAST:event_btnAgregarMedActionPerformed
 
+    private void btnQuitarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarMedActionPerformed
+        // TODO add your handling code here:
+        int filaSeleccionada = tablaReceta.getSelectedRow();
+        
+        if (filaSeleccionada == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione en la tabla el medicamento que desea eliminar.");
+            return;
+        }
+        
+        DefaultTableModel modelo = (DefaultTableModel) tablaReceta.getModel();
+        modelo.removeRow(filaSeleccionada);
+    }//GEN-LAST:event_btnQuitarMedActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -797,6 +818,7 @@ public class DoctorMenuPacientes extends javax.swing.JFrame {
     private javax.swing.JButton btnAgregarMed;
     private javax.swing.JButton btnGenerarReceta;
     private javax.swing.JButton btnGuardarConsulta;
+    private javax.swing.JButton btnQuitarMed;
     private javax.swing.JComboBox<String> cmbMedicamentos;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
