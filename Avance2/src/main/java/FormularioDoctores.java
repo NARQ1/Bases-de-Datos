@@ -65,10 +65,11 @@ import javax.swing.JOptionPane;
         jMenuItem2 = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         jMenuItem4 = new javax.swing.JMenuItem();
-        jMenu4 = new javax.swing.JMenu();
-        jMenuItem5 = new javax.swing.JMenuItem();
-        jMenuItem6 = new javax.swing.JMenuItem();
         jMenu5 = new javax.swing.JMenu();
+        jMenuItem6 = new javax.swing.JMenuItem();
+        jSeparator4 = new javax.swing.JPopupMenu.Separator();
+        jMenuItem7 = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Menú - Insertar Doctor");
@@ -225,6 +226,7 @@ import javax.swing.JOptionPane;
 
         jMenuBar1.setBackground(new java.awt.Color(204, 204, 204));
         jMenuBar1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jMenuBar1.setOpaque(true);
 
         jMenu1.setText("INICIO");
         jMenu1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -266,25 +268,30 @@ import javax.swing.JOptionPane;
 
         jMenuBar1.add(jMenu3);
 
-        jMenu4.setText("MEDICAMENTOS");
+        jMenu5.setText("MEDICAMENTOS");
+        jMenu5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jMenuItem5.setText("INSERTAR");
-        jMenuItem5.addActionListener(this::jMenuItem5ActionPerformed);
-        jMenu4.add(jMenuItem5);
-
-        jMenuItem6.setText("CONSULTAS GENERALES");
+        jMenuItem6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jMenuItem6.setText("INSERTAR");
         jMenuItem6.addActionListener(this::jMenuItem6ActionPerformed);
-        jMenu4.add(jMenuItem6);
+        jMenu5.add(jMenuItem6);
+        jMenu5.add(jSeparator4);
 
-        jMenuBar1.add(jMenu4);
+        jMenuItem7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jMenuItem7.setText("VER MEDICAMENTOS");
+        jMenuItem7.addActionListener(this::jMenuItem7ActionPerformed);
+        jMenu5.add(jMenuItem7);
 
-        jMenu5.setText("CERRAR SESIÓN");
-        jMenu5.addMouseListener(new java.awt.event.MouseAdapter() {
+        jMenuBar1.add(jMenu5);
+
+        jMenu4.setText("CERRAR SESIÓN");
+        jMenu4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jMenu4.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jMenu5MouseClicked(evt);
+                jMenu4MouseClicked(evt);
             }
         });
-        jMenuBar1.add(jMenu5);
+        jMenuBar1.add(jMenu4);
 
         setJMenuBar(jMenuBar1);
 
@@ -376,7 +383,6 @@ import javax.swing.JOptionPane;
     }//GEN-LAST:event_jMenu1MouseClicked
 
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        // TODO add your handling code here:
         FormularioEmpleados fe = new FormularioEmpleados();
 
         fe.setVisible(true);
@@ -392,10 +398,6 @@ import javax.swing.JOptionPane;
 
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         // TODO add your handling code here:
-        FormularioDoctores fd = new FormularioDoctores();
-
-        fd.setVisible(true);
-        this.dispose();
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
@@ -406,15 +408,23 @@ import javax.swing.JOptionPane;
 
     }//GEN-LAST:event_jMenuItem4ActionPerformed
 
-    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
-        InsertarMedicamento im = new InsertarMedicamento();
-        im.setVisible(true);
+        InsertarMedicamento mm = new InsertarMedicamento();
+        mm.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jMenuItem5ActionPerformed
+    }//GEN-LAST:event_jMenuItem6ActionPerformed
 
-    private void jMenu5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu5MouseClicked
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
         // TODO add your handling code here:
+        ConsultasMedicamentos cm = new ConsultasMedicamentos();
+        cm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
+
+    private void jMenu4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu4MouseClicked
+        // TODO add your handling code here:
+
         int cerrarSesion=JOptionPane.showConfirmDialog(this, "Estas seguro de que deseas cerrar sesión?","Confirmar cierre de sesión",
             JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE);
 
@@ -423,14 +433,7 @@ import javax.swing.JOptionPane;
             f.setVisible(true);
             this.dispose();
         }
-    }//GEN-LAST:event_jMenu5MouseClicked
-
-    private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
-        // TODO add your handling code here:
-        ConsultasMedicamentos cm = new ConsultasMedicamentos();
-        cm.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_jMenuItem6ActionPerformed
+    }//GEN-LAST:event_jMenu4MouseClicked
 
     /**
      * @param args the command line arguments
@@ -479,11 +482,12 @@ import javax.swing.JOptionPane;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JMenuItem jMenuItem4;
-    private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator3;
+    private javax.swing.JPopupMenu.Separator jSeparator4;
     private javax.swing.JPasswordField obtenerContrasena;
     private javax.swing.JTextField obtenerDireccion;
     private javax.swing.JTextField obtenerEspecialidad;
