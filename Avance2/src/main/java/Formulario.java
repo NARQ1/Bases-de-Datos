@@ -1,4 +1,7 @@
-
+//Rivera Quintana Néstor Andrés
+//Villaseñor Ramírez Jorge Eduardo
+//Zárate Lara Diego Sebastián
+//Zolfo Downing Alexander Constantino
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -158,6 +161,8 @@ public class Formulario extends javax.swing.JFrame {
         //Borrar los datos escritos cuando se presione cancelar
         obtenerUsuario.setText("");
         obtenerContrasena.setText("");
+        
+        obtenerUsuario.requestFocus();
     }//GEN-LAST:event_botonCancelarActionPerformed
 
     private void botonAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botonAceptarActionPerformed
@@ -252,6 +257,10 @@ public class Formulario extends javax.swing.JFrame {
             nombreCorto = nombreCorto.substring(0, posicionEspacio);
         }
         return nombreCorto;
+    }
+    
+    public static String getNombreUsuarioLogueado() {
+        return nombreUsuarioLogueado;
     }
     
     /**
