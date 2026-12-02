@@ -1,8 +1,26 @@
-//Rivera Quintana Néstor Andrés
-//Villaseñor Ramírez Jorge Eduardo
-//Zárate Lara Diego Sebastián
-//Zolfo Downing Alexander Constantino
 /*
+    Equipo No: 5
+
+    Rivera Quintana Néstor Andrés
+    Villaseñor Ramírez Jorge Eduardo
+    Zárate Lara Diego Sebastián
+    Zolfo Downing Alexander Constantino
+
+    Seccion: D03 Calendario: 2026B
+*/
+/*ileSystem/Templates/Classes/Class.java to edit this template
+ */
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
+
+/**
+ *
+
+
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */

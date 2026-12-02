@@ -1,7 +1,13 @@
-//Rivera Quintana Néstor Andrés
-//Villaseñor Ramírez Jorge Eduardo
-//Zárate Lara Diego Sebastián
-//Zolfo Downing Alexander Constantino
+/*
+    Equipo No: 5
+
+    Rivera Quintana Néstor Andrés
+    Villaseñor Ramírez Jorge Eduardo
+    Zárate Lara Diego Sebastián
+    Zolfo Downing Alexander Constantino
+
+    Seccion: D03 Calendario: 2026B
+*/
 import javax.swing.ImageIcon;
 import java.awt.Image;
 import javax.swing.JOptionPane;
